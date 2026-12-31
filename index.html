@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Letter</title>
+    <link rel="icon" type="image/jpg" href="./assets/icon.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="click-heart">
+            <h2>Click The Heart To Open</h2>
+        </div>
+        
+        <div class="envelope">
+            <div class="flap top-flap"></div>
+            <div class="flap right-flap"></div>
+            <div class="heart-seal">❤</div>
+        </div>
+        
+        <div class="music-card">
+            <div class="song-info">
+                <img src="./assets/album cover.PNG" alt="Album Cover" class="album-cover">
+                <div class="song-details">
+                    <h3>Saude Bazi</h3>
+                    <p></p>
+                </div>
+            </div>
+            <audio id="audio" src="./assets/Saude%20Bazi.mp3" preload="metadata"></audio>
+            <div class="controls">
+                <button id="prevBtn" class="control-btn">⏮</button>
+                <button id="playBtn" class="control-btn">▶</button>
+                <button id="nextBtn" class="control-btn">⏭</button>
+            </div>
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+            <div class="timer">
+                <span id="currentTime">0:00</span>
+                <span>/</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+        
+        <div class="memories-section">
+            <h2>Our Memories Together</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="./pics/1.PNG" alt="Memory 1"></div>
+                <div class="gallery-item"><img src="./pics/2.PNG" alt="Memory 2"></div>
+                <div class="gallery-item"><img src="./pics/3.JPG" alt="Memory 3"></div>
+                <div class="gallery-item"><img src="./pics/4.PNG" alt="Memory 4"></div>
+                <div class="gallery-item"><img src="./pics/5.PNG" alt="Memory 5"></div>
+                <div class="gallery-item"><img src="./pics/6.JPG" alt="Memory 6"></div>
+                <div class="gallery-item"><img src="./pics/7.PNG" alt="Memory 7"></div>
+                <div class="gallery-item"><img src="./pics/8.JPG" alt="Memory 8"></div>
+                <div class="gallery-item"><img src="./pics/9.JPG" alt="Memory 9"></div>
+                <div class="gallery-item"><img src="./pics/10.PNG" alt="Memory 10"></div>
+                <div class="gallery-item"><img src="./pics/11.PNG" alt="Memory 11"></div>
+                <div class="gallery-item"><img src="./pics/12.JPG" alt="Memory 12"></div>
+            </div>
+        </div>
+
+        <div class="romantic-surprises">
+            <h2>Little Surprises For You</h2>
+            <div class="surprise-grid">
+                <div class="surprise-card candle-card">
+                    <div class="cake" aria-label="A birthday cake">
+                        <div class="candle"><span class="flame" id="candleFlame"></span></div>
+                        <div class="cake-top">🎂</div>
+                    </div>
+                    <h3>Make a Wish</h3>
+                    <p>Close your eyes and make a wish.</p>
+                    <button id="blowCandleBtn" class="surprise-btn">Blow the Candle 🕯️</button>
+                </div>
+
+                <div class="surprise-card princess-card">
+                    <div class="princess-icon" aria-label="Princess">👸</div>
+                    <h3>Meet Your Princess</h3>
+                    <p>Open the mirror and let me see my beautiful princess.</p>
+                    <button id="openCameraBtn" class="surprise-btn">Open Princess Camera 📷</button>
+                </div>
+
+                <div class="surprise-card">
+                    <div class="kiss-icon" aria-label="A kiss">😘</div>
+                    <h3>For You, My Love</h3>
+                    <p>Send a little celebration of our love.</p>
+                    <button id="heartShowerBtn" class="surprise-btn">Send Heart Shower ❤️</button>
+                </div>
+
+                <div class="surprise-card story-card">
+                    <div class="story-icon" aria-label="Love clock">⏳</div>
+                    <h3>Our Love Story</h3>
+                    <p id="relationshipTimer">Counting every beautiful moment...</p>
+                </div>
+
+                <div class="surprise-card reason-card">
+                    <div class="reason-icon" aria-label="Love letter">💌</div>
+                    <h3>Why I Love You</h3>
+                    <p id="loveReason">Tap to reveal another reason.</p>
+                    <button id="loveReasonBtn" class="surprise-btn">Reveal a Reason 💗</button>
+                </div>
+
+                <div class="surprise-card">
+                    <div class="rose-icon" aria-label="Rose">🌹</div>
+                    <h3>A Rose For You</h3>
+                    <p>Because you make ordinary moments beautiful.</p>
+                    <button id="roseRainBtn" class="surprise-btn">Send Rose Petals 🌹</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="camera-modal" id="cameraModal" aria-hidden="true">
+            <div class="camera-panel">
+                <button id="closeCameraBtn" class="camera-close" aria-label="Close camera">×</button>
+                <h3>My Beautiful Princess 👑</h3>
+                <video id="cameraStream" autoplay playsinline></video>
+                <canvas id="cameraCanvas" hidden></canvas>
+                <p id="cameraMessage">Camera access is used only inside this page.</p>
+                <button id="capturePhotoBtn" class="surprise-btn" hidden>Capture Photo 📸</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay">
+        <div class="modal-letter">
+            <button class="close-modal">×</button>
+            <div class="letter">
+                <h1>My Nungshibi Chan, ❤️</h1>
+                <div class="letter-content">
+                    <p style="text-align: justify;">Kabhi socha nahi tha ki Clash Royale ka ek chhota sa game meri zindagi ki itni khoobsurat kahaani ban jayega. Winners Clan mein bas ek mulaqat hui thi, aur phir pata hi nahi chala ki kab ek anjaan insaan meri zindagi ka sabse khaas hissa ban gaya.</p>
+                    <p style="text-align: justify;">Yaad hai, 5th February 2024? Jab humne Discord par ek doosre ko add kiya tha. Shayad uss din humein bhi nahi pata tha ki ek simple si friend request ke peeche itni khoobsurat kahaani chhupi hui hai.</p>
+                    <p style="text-align: justify;">Phir aaya 5th May 2024, tumhara NEET ka din. Uske baad woh saare lamhe, woh baatein aur woh chhoti-chhoti khushiyan... dheere-dheere tumse baat karna meri aadat banne laga. Pata hi nahi chala kab din se zyada raaton ka intezaar hone laga.</p>
+                    <p style="text-align: justify;">Hostel mein tumhari 3 AM wali baatein yaad hain? Jab poori duniya so rahi hoti thi, main bas tumhare online aane ka intezaar karta tha. Kabhi neend se ladta tha, kabhi waqt se, bas thodi der aur tumse baat karne ke liye. Shayad mohabbat isi ko kehte hain, jab kisi se baat karne ke liye neend bhi chhoti lagne lage.</p>
+                    <p style="text-align: justify;">Aur phir woh 8th August 2024... jis din humne apne rishte ko ek khoobsurat naam diya. ❤️ Shayad calendar ke liye woh bas ek tareekh thi, lekin mere liye woh din meri zindagi ki sabse pyaari yaadon mein se ek ban gaya.</p>
+                    <p style="text-align: justify;">Discord par shuru hui hamari kahaani kabhi WhatsApp tak pahunchi, toh kabhi chupke-chupke saath movies dekhne tak. Rave par ek saath gaane sunna, random baatein karna, kabhi hansna, kabhi ek doosre ko tang karna... aur woh saare chhote-chhote moments jo shayad duniya ke liye kuch khaas nahi honge, lekin mere liye kisi khoobsurat film ke favourite scenes jaise hain.</p>
+                    <p style="text-align: justify;">Phir main Bengaluru chala gaya, lekin dooriyan kabhi hamari baaton ke beech nahi aa paayin. Wahan ki late-night conversations, woh raaton ka jaagna aur tumhare saath waqt bitaane ki koshish... kabhi-kabhi lagta tha ki kaash screen ke uss paar se tumhara haath pakad pata. Lekin faasle chahe jitne bhi rahe hon, tum hamesha mere kareeb hi rahi ho.</p>
+                    <p style="text-align: justify;">Pata hai meri jaan, agar koi mujhse pooche ki meri favourite love story kaunsi hai, toh main kisi film ka naam nahi lunga. Main bas hamari kahaani sunaunga. Ek aisi kahaani jo kisi scriptwriter ne nahi likhi, jiska pehla scene ek game mein shuru hua, jisme Discord ke messages mohabbat ban gaye, aur jiska har agla chapter mere liye pehle se zyada khoobsurat hota gaya.</p>
+                    <p style="text-align: justify;">Main yeh nahi kehta ki hamari kahaani mein kabhi narazgiyan nahi hongi, kabhi mushkilein nahi aayengi. Lekin itna zaroor kehta hoon ki main har baar tumhe samajhne ki, tumhare saath chalne ki aur tumhara haath thaam kar rakhne ki poori koshish karunga.</p>
+                    <p style="text-align: justify;">Aur agar mujhe zindagi baar-baar jeene ka mauka mile, toh main har baar Winners Clan join karunga, har baar tumhe Discord par add karunga, aur har baar tumse hi mohabbat karunga.</p>
+                    <p style="text-align: justify;"><strong>Iss naye saal meri bas ek hi dua hai...</strong></p>
+                    <p style="text-align: justify;">Ki hamari kahaani ke abhi bahut saare chapters baaki hon. Abhi bahut saari movies saath dekhni hain, bahut saare gaane Rave par sunne hain, bahut si raaton ko baaton mein guzaarna hai, aur ek din woh saare lamhe haqeeqat mein jeene hain jo abhi tak sirf screens ke uss paar jiye hain.</p>
+                    <p style="text-align: justify;">Agar zindagi ek safar hai, toh mujhe manzil se zyada tumhare saath ka safar khoobsurat lagta hai.</p>
+                    <p style="text-align: justify;"><strong>Happy New Year, My Nungshibi Chan! ❤️</strong></p>
+                    <p style="text-align: justify;">Thank you for becoming my favourite notification, my favourite person and my favourite part of every single day.</p>
+                    <p style="text-align: justify;">I love you, more than these words could ever explain.</p>
+                    <p class="signature"><strong>Hamesha tumhara,</strong><br>Sezz ❤️</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
